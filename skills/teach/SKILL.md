@@ -130,6 +130,10 @@ The learner builds the cheat sheet (Generation Effect).
 
 **E-Book (`ebook/<topic>-ebook.html`)** — a post-mastery summary only, compiled from **learner-verified** content and the co-created references. Its podcast tab counts as review mode.
 
+**Mastery Certificate (`certificates/unit-cert.html` + `assets/instructor-config.js`)** — Section 6 of `references/html-templates.md` (optional, especially for `educator` mode):
+- Unlocks an A4 Landscape printable HTML/PDF certificate (with unique Verification ID) **only** after the learner passes the unit's mastery assessment (≥ 80% applied items + constructed-response verification).
+- Reads customizable instructor metadata and offline base64 signature from `assets/instructor-config.js` (`window.INSTRUCTOR_CERT_CONFIG = { name, courseLine, signatureDataUrl }`) so the educator can set their name, course title, and signature once and apply it across all units.
+
 **Classroom Hub & hierarchy:** keep one `index.html` per subject. Use a strict two-level hierarchy everywhere: **`Unit N` / `หน่วยการเรียนรู้ที่ N`** → **`Lesson N.1, N.2…` / `บทที่ N.1, N.2…`** (never reuse one term for both). Show each lesson's gate status (locked / mastered) and link `review/`.
 
 ---

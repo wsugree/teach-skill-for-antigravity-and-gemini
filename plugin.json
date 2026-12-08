@@ -2,7 +2,7 @@
   "name": "teach-skill",
   "displayName": "Teach Skill",
   "description": "Evidence-based stateful personal tutor for Antigravity: diagnostic micro-challenges for real ZPD, modality-matched lean offline HTML lessons, gatekept constructed-response (Feynman + Socratic feedback), co-created reference skeletons, spaced-repetition & interleaved review queues, and primary-source visual integrity.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "logo": "assets/logo.png",
   "repository": "https://github.com/wsugree/teach-skill-for-antigravity-and-gemini",
   "suggestedPrompts": [

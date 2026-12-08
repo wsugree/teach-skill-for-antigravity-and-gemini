@@ -771,3 +771,24 @@ Add this zero-dependency Lightbox snippet to every lesson, E-Book, and slide dec
   <div id="lb-cap"></div>
 </div>
 ```
+
+
+---
+
+## 6. Mastery Certificate & Instructor Signature Config (`certificates/unit-cert.html` + `assets/instructor-config.js`)
+
+Use this pattern when an educator or course needs printable A4 Landscape **Certificates of Mastery** with customizable instructor name, title, and offline signature:
+
+- **Instructor Config (`assets/instructor-config.js`):** Store once per course so every unit certificate loads it offline without duplicating base64 data:
+  ```js
+  window.INSTRUCTOR_CERT_CONFIG = {
+    name: "Instructor Full Name",
+    courseLine: "Course Title & Code",
+    signatureDataUrl: "data:image/png;base64,..." // optional offline PNG signature
+  };
+  ```
+- **Certificate Layout (`certificates/unit-cert.html`):**
+  - Clean White & Cobalt-Blue formal A4 Landscape border (`aspect-ratio: 297 / 210`, `@page { size: A4 landscape; margin: 0; }`, double border `#14649b` / `#0b1e36` with 45° corner diamonds).
+  - Unlocks **only** after passing the unit mastery assessment (≥ 80% applied items + constructed-response verification) and entering learner Name + Student ID.
+  - Displays Recipient Name, Student ID, Course & Unit Badge, Mastery Score, Issue Date, unique Verification ID (`<COURSE>-U<N>-<HASH>`), and the instructor's name + signature loaded from `window.INSTRUCTOR_CERT_CONFIG` (falling back gracefully to cursive text if no signature image is set).
+  - 1-click **Save / Print as PDF** (`window.print()`) hiding all navigation, forms, and exam UI via `@media print`.
