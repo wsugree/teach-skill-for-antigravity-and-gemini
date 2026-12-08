@@ -347,9 +347,14 @@ Use these self-contained templates when generating `lessons/NN-<slug>.html` and 
     }
     if (copyBtn && feynmanEl && transferEl) {
       copyBtn.addEventListener('click', () => {
-        const payload = `Feynman Explanation:\n${feynmanEl.value.trim()}\n\nTransfer Drill:\n${transferEl.value.trim()}`;
+        const title = document.querySelector('h1')?.textContent.trim() || document.title;
+        const payload =
+          `You are a Socratic Tutor for "${title}".\n` +
+          `Rules: Evaluate my answers below against the correct principles. Do NOT reveal the full model answer immediately. Praise what is accurate, identify gaps or misconceptions, and ask 1–2 targeted probing questions to guide me.\n\n` +
+          `1) Feynman Explanation:\n${feynmanEl.value.trim()}\n\n` +
+          `2) Transfer Drill:\n${transferEl.value.trim()}`;
         navigator.clipboard?.writeText(payload).then(() => {
-          if (gateStatus) gateStatus.textContent = 'Copied! Paste into chat for Socratic feedback.';
+          if (gateStatus) gateStatus.textContent = 'Copied prompt + answers! Paste (Ctrl+V) into Gemini, ChatGPT, or Antigravity chat for Socratic feedback.';
         });
       });
     }
@@ -614,9 +619,9 @@ Use this zero-dependency Reveal.js-style 16:9 presentation deck whenever creatin
 - **Visual Integrity (No AI Hallucination):** **NEVER use AI-generated images for factual, scientific, technical, or historical content.** If AI art is used strictly as metaphorical/decorative cover art, display a visible label underneath: `"ภาพจำลองจาก AI — ไม่ใช่ภาพข้อเท็จจริง" / "AI-generated illustration — not a factual depiction"`.
 - **Active Retrieval Slide:** Include at least one discussion/retrieval prompt slide per deck (question shown without the answer) so the deck supports active recall, not passive listening.
 - **Projector Full-Viewport Auto-Scaling:** Use a fixed `1200px × 675px` 16:9 stage scaled proportionally via `transform: scale(Math.min((innerWidth - pad)/1200, (innerHeight - pad)/675))` on `resize` and `fullscreenchange` so slides fill Full HD / 4K projectors edge-to-edge with zero wasted outer border.
-- **Themes:**
-  - **PowerDeck Geometric Blue Diamond (Default Modern Deck):** `#FFFFFF` canvas, Cobalt Blue `#14649B`, Midnight Navy `#0B1E36`, Ice Blue `#E4F0FA`, 45°-rotated rounded diamond photo frames (`.diamond-photo` with counter-rotated `<img>`), numbered diamond badges (`.d-badge`), and full-bleed cobalt Glassmorphism break slides.
-  - **Clean Scientific Modern:** Light Mode `#FFFFFF` / `#F4F7FA`, Deep Navy `#0F2A4A`, Mint `#10B981`.
+- **Themes (Domain-Matched Editorial — Never Generic Corporate Diamonds):**
+  - **Editorial Darkroom & Archival Paper (Default):** Matte obsidian outer canvas `#0C0D0F`, warm archival slide surface `#FAF8F4` (or `#14161A` darkroom break slides), focus-scale vermilion `#D44D15` / `#E85D22`, hairline 1px viewfinder corner brackets `┌ ┘`, monospace technical labels, and **uncropped rectangular photo frames** (avoid rotated 45° diamond photo crops that cut off image corners).
+  - **Clean Swiss Editorial:** `#FFFFFF` / `#F6F4EF` canvas, Ink `#141517`, subject-matched accent, crisp grid hairlines.
 - **Typography:** `"IBM Plex Sans Thai", "Prompt", "Noto Sans Thai", "Leelawadee UI", system-ui, sans-serif`.
 - **Keyboard & Presenter UX:** `←` / `→` / `Space` navigate slides, `N` toggles Speaker Notes, `O` toggles Overview grid, `F` toggles Fullscreen, centered bottom control pill (never overlapping slide page numbers), and `@media print` exports clean 16:9 landscape PDF pages.
 - **Visual QA Gate:** Capture rendered slide PNGs with headless Chrome/Edge (`--headless=new --screenshot`) and inspect via `read_file` to ensure zero overflow, clipping, or callout-pin misalignment before delivery.

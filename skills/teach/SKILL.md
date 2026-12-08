@@ -105,7 +105,7 @@ Before any next lesson is generated or linked as "unlocked":
 1. **Feynman explanation:** the learner types, in their own words, an explanation of the core model as if teaching a beginner (≥ 3 sentences; no copy-paste from the page).
 2. **Transfer task:** apply the idea to a **new** scenario not shown in the lesson, or submit the actual output/result of the hands-on drill.
 3. **Socratic feedback loop:** you evaluate against the mental model. Do not reveal the model answer first. Ask targeted probing questions ("What would happen if…?", "Why not X?") until the explanation is accurate and complete. Only then mark mastery.
-4. In the HTML, the gate is a `<textarea>` + "Bring this answer to chat" instruction; any self-check reveal content must stay **locked until the learner has typed a minimum-length attempt** (no instant "Show answer" buttons). Multiple choice may appear only as a warm-up, never as the gate.
+4. In the HTML, the gate is a `<textarea>` + **Self-Contained Socratic Copy Button** that bundles *(a) an explicit Socratic Tutor system instruction ("evaluate against correct principles, do NOT dump the full answer, praise what is right, point out gaps, and ask 1–2 probing questions")*, *(b) the exact lesson question prompts*, and *(c) the learner's typed answers* — clearly labeled for pasting (`Ctrl+V`) into **Gemini / ChatGPT / Antigravity** alongside a direct **`Open Gemini ↗`** link (`https://gemini.google.com/app`) so standalone students never wonder where the chat is. Any self-check rubric stays **locked (`disabled`) until the learner types ≥ 40 characters** (no instant "Show answer" buttons). Multiple choice may appear only as a warm-up, never as the gate.
 
 #### 4d. Co-Created Reference (`reference/<topic>.html`)
 The learner builds the cheat sheet (Generation Effect).
@@ -126,7 +126,7 @@ The learner builds the cheat sheet (Generation Effect).
 - Include at least one **retrieval/discussion prompt slide** per deck (question shown without the answer) so presenting stays active.
 - Auto-scale to the full viewport for projectors (fixed 1200×675 stage + `transform: scale()`), keyboard nav, `F` fullscreen, `N` notes, `O` overview, print-to-PDF.
 - **Visual QA Gate:** screenshot (headless Chrome/Edge) and inspect with `read_file` for overflow, clipping, and callout-pin alignment before handing back.
-- Design default: PowerDeck Cobalt-Blue & Clean White (`#14649B` / `#0B1E36` / `#FFFFFF` / `#F4F7FB`), Thai-friendly fonts.
+- **Design System (Domain-Matched Editorial — Never Generic Corporate SaaS):** Match the classroom's visual identity to the subject's authentic visual language instead of generic blue corporate PowerPoint templates. Default to **Editorial Darkroom & Archival Paper** (`#0c0d0f` matte obsidian darkroom + `#f6f4ef` archival paper light mode toggled and synced via `localStorage`, focus-scale vermilion `#e85d22` / `#d44d15`, optical LED green `#34d399`, hairline 1px borders, viewfinder corner brackets `┌ ┘`, monospace technical metadata `ui-monospace` for codes/numbers/specs, and **uncropped rectangular photo frames** — never rotated 45° corporate diamonds).
 
 **E-Book (`ebook/<topic>-ebook.html`)** — a post-mastery summary only, compiled from **learner-verified** content and the co-created references. Its podcast tab counts as review mode.
 
@@ -134,7 +134,10 @@ The learner builds the cheat sheet (Generation Effect).
 - Unlocks an A4 Landscape printable HTML/PDF certificate (with unique Verification ID) **only** after the learner passes the unit's mastery assessment (≥ 80% applied items + constructed-response verification).
 - Reads customizable instructor metadata and offline base64 signature from `assets/instructor-config.js` (`window.INSTRUCTOR_CERT_CONFIG = { name, courseLine, signatureDataUrl }`) so the educator can set their name, course title, and signature once and apply it across all units.
 
-**Classroom Hub & hierarchy:** keep one `index.html` per subject. Use a strict two-level hierarchy everywhere: **`Unit N` / `หน่วยการเรียนรู้ที่ N`** → **`Lesson N.1, N.2…` / `บทที่ N.1, N.2…`** (never reuse one term for both). Show each lesson's gate status (locked / mastered) and link `review/`.
+**Classroom Hub (`index.html`), Anti-Fatigue Layout & Shared Theme:**
+- Keep one `index.html` per subject with a strict two-level hierarchy everywhere: **`Unit N` / `หน่วยการเรียนรู้ที่ N`** → **`Lesson N.1, N.2…` / `บทที่ N.1, N.2…`** (never reuse one term for both).
+- **Minimal Top Bar only:** Never stack multiple `<select>` dropdowns in the header. Use a clean top bar (course code + title + view toggle + Certificates + Dark/Light theme toggle synced across all subpages via shared offline `assets/darkroom-theme.css` & `assets/darkroom-theme.js`).
+- **Kill Card Fatigue & Keep Lessons as the Hero:** Use a **Unit Tab Index** (showing 1 focused unit at a time + an optional "View All Units" toggle) plus a visual Contact Sheet / unit preview photo. Inside each unit, place the **interactive lessons list as the primary hero** and group slides, E-Book, reference sheet, and subtle certificate link into a **Compact Resource Strip** underneath the unit's visual anchor. Zero dead CSS; full Dark & Light mode support.
 
 ---
 
