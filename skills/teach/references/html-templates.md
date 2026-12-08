@@ -780,20 +780,16 @@ Add this zero-dependency Lightbox snippet to every lesson, E-Book, and slide dec
 
 ---
 
-## 6. Mastery Certificate & Instructor Signature Config (`certificates/unit-cert.html` + `assets/instructor-config.js`)
+## 6. Psychometric Self-Assessment & Completion Badge (`certificates/unit-cert.html` + `assets/exam-bank.js`)
 
-Use this pattern when an educator or course needs printable A4 Landscape **Certificates of Mastery** with customizable instructor name, title, and offline signature:
+Use this pattern when an educator or course needs an offline self-assessment check alongside optional official LMS exams:
 
-- **Instructor Config (`assets/instructor-config.js`):** Store once per course so every unit certificate loads it offline without duplicating base64 data:
-  ```js
-  window.INSTRUCTOR_CERT_CONFIG = {
-    name: "Instructor Full Name",
-    courseLine: "Course Title & Code",
-    signatureDataUrl: "data:image/png;base64,..." // optional offline PNG signature
-  };
-  ```
-- **Certificate Layout (`certificates/unit-cert.html`):**
-  - Clean White & Cobalt-Blue formal A4 Landscape border (`aspect-ratio: 297 / 210`, `@page { size: A4 landscape; margin: 0; }`, double border `#14649b` / `#0b1e36` with 45° corner diamonds).
-  - Unlocks **only** after passing the unit mastery assessment (≥ 80% applied items + constructed-response verification) and entering learner Name + Student ID.
-  - Displays Recipient Name, Student ID, Course & Unit Badge, Mastery Score, Issue Date, unique Verification ID (`<COURSE>-U<N>-<HASH>`), and the instructor's name + signature loaded from `window.INSTRUCTOR_CERT_CONFIG` (falling back gracefully to cursive text if no signature image is set).
-  - 1-click **Save / Print as PDF** (`window.print()`) hiding all navigation, forms, and exam UI via `@media print`.
+- **Psychometric Item Bank (`assets/exam-bank.js`):**
+  - Maintain **≥ 12–15 items per unit**; draw **10 randomized items** per attempt with **4 equal-length plausible options** (no joke distractors, no length clues) and shuffle both question and option order every attempt.
+  - Embed verified real photos (`../assets/*.jpg`) or inline SVG visuals (histograms, HUDs, diagrams) for visual-literacy subjects.
+- **Delayed Feedback on Fail:** If score `< 80%`, show **only** score + list of missed topics to review + a "Reshuffle New Set" button. **Never highlight the correct answers on a failed attempt.**
+- **Mastery Gate Connection:** Track completed lesson Feynman Gates in `localStorage` and display prerequisite status chips linking back to incomplete lessons.
+- **Assessment Integrity (`assets/instructor-config.js`):**
+  - **NEVER store real handwritten instructor signatures (Base64 PNG) in client-side JS** — offline HTML is inspectable via DevTools.
+  - Label the A4 Landscape printable PDF honestly as a **Self-Assessment Completion Badge** (`SELF-ASSESSMENT RECORD — not an official LMS grade`).
+  - Provide `officialExamUrls: { 1: "https://forms.office.com/..." }` so educators link real Microsoft Forms / LMS exams for graded university credit.

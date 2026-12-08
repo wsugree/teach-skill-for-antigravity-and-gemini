@@ -130,9 +130,12 @@ The learner builds the cheat sheet (Generation Effect).
 
 **E-Book (`ebook/<topic>-ebook.html`)** — a post-mastery summary only, compiled from **learner-verified** content and the co-created references. Its podcast tab counts as review mode.
 
-**Mastery Certificate (`certificates/unit-cert.html` + `assets/instructor-config.js`)** — Section 6 of `references/html-templates.md` (optional, especially for `educator` mode):
-- Unlocks an A4 Landscape printable HTML/PDF certificate (with unique Verification ID) **only** after the learner passes the unit's mastery assessment (≥ 80% applied items + constructed-response verification).
-- Reads customizable instructor metadata and offline base64 signature from `assets/instructor-config.js` (`window.INSTRUCTOR_CERT_CONFIG = { name, courseLine, signatureDataUrl }`) so the educator can set their name, course title, and signature once and apply it across all units.
+**Self-Assessment & Completion Badge (`certificates/unit-cert.html` + `assets/exam-bank.js`)** — Section 6 of `references/html-templates.md` (optional, especially for `educator` mode):
+- **Psychometric Validity & Reliability:** Every unit item bank must have **≥ 12 items** drawing **10 randomized items per attempt**, with **4 plausible, equal-length options** (zero joke distractors, zero length clues) and **Fisher-Yates shuffled option order** on every attempt.
+- **Visual & Applied Construct Validity:** Include real verified photos, inline SVG diagrams/histograms, and realistic scenarios — never pure definition recall.
+- **Delayed Feedback on Fail (No Answer Leak):** When scoring `< 80%`, **NEVER highlight green correct options or reveal the answer key**; report only the score and specific missed topics to review before reshuffling a new attempt.
+- **Connected to Mastery Gate:** Read lesson Mastery Gate completion flags from `localStorage` and display prerequisite status clearly on the assessment page and badge.
+- **Honest Assessment Integrity (Offline vs Graded LMS):** Offline client-side HTML cannot prevent DevTools inspection — therefore **NEVER embed real handwritten instructor signatures (Base64 PNG) in client-side JS**, label offline printable output honestly as a **Self-Assessment Completion Badge**, and provide a configurable **Microsoft Forms / LMS Graded Exam link** (`officialExamUrls`) for official university credit.
 
 **Classroom Hub (`index.html`), Anti-Fatigue Layout & Shared Theme:**
 - Keep one `index.html` per subject with a strict two-level hierarchy everywhere: **`Unit N` / `หน่วยการเรียนรู้ที่ N`** → **`Lesson N.1, N.2…` / `บทที่ N.1, N.2…`** (never reuse one term for both).
