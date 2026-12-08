@@ -1,13 +1,13 @@
 {
   "name": "teach-skill",
   "displayName": "Teach Skill",
-  "description": "Stateful, multi-session interactive multimedia tutor for Antigravity: interviews goals, vets trusted sources, generates offline HTML lessons with verified visuals & teaching captions, interactive SVG animations, PowerDeck Geometric 16:9 slide decks with photorealistic studio visuals, Editorial E-Books with audio podcasts, and printable PDFs.",
-  "version": "1.4.1",
+  "description": "Evidence-based stateful personal tutor for Antigravity: diagnostic micro-challenges for real ZPD, modality-matched lean offline HTML lessons, gatekept constructed-response (Feynman + Socratic feedback), co-created reference skeletons, spaced-repetition & interleaved review queues, and primary-source visual integrity.",
+  "version": "2.0.0",
   "logo": "assets/logo.png",
   "repository": "https://github.com/wsugree/teach-skill-for-antigravity-and-gemini",
   "suggestedPrompts": [
-    "/teach Start a new learning workspace: interview my goals and build Lesson 1 with visuals, animation, and podcast",
-    "/teach Resume my current mission, quiz what I remember from last session, and unlock the next lesson",
-    "/teach Compile my completed lessons into a printable PDF e-book and quick-reference cheat sheet"
+    "/teach Start a new learning workspace: run a quick diagnostic micro-challenge to find my real starting ZPD and build Lesson 1",
+    "/teach Resume my mission: run today's spaced-repetition review queue and unlock the next lesson",
+    "/teach Review my Feynman explanation and transfer drill with Socratic feedback, then update my co-created reference skeleton"
   ]
 }

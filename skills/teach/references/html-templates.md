@@ -7,6 +7,14 @@ Use these self-contained templates when generating `lessons/NN-<slug>.html` and 
 - **Match learner language:** Translate headings, buttons, and labels to the learner's language (e.g., Thai or English).
 - **Keep lessons bite-sized:** Target 5–10 minutes of active study per lesson file.
 
+**Pedagogy overrides (SKILL.md wins over any template detail):**
+- **One modality-matched visual channel per concept.** Section 1.5 offers an SVG animation slot *or* a photo/diagram slot — keep only the one that fits the content; delete the rest.
+- **No podcast/audio inside lesson pages.** The Web Speech podcast engine in this file is reused only in `review/` pages and the E-Book's review tab, unlocked after the lesson gate.
+- **The lesson ends with the Constructed-Response Gate** (typed own-words explanation + transfer task, brought to chat for Socratic feedback). Reveal content stays locked until a minimum-length typed attempt exists. Multiple choice is a warm-up only.
+- **Every lesson includes interleaved questions from earlier lessons.**
+- **Reference sheets are skeletons** the learner fills in; never pre-fill learner cells.
+- **No AI-generated images for factual/scientific/technical/historical content.** Use primary-source photos or SVG diagrams; AI art is only for labeled metaphorical decoration.
+
 ---
 
 ## 1. Lesson Template (`lessons/NN-<slug>.html`)
@@ -235,8 +243,11 @@ Use these self-contained templates when generating `lessons/NN-<slug>.html` and 
       <pre><code>// Minimal, realistic example</code></pre>
     </section>
 
+    <!-- MODALITY-MATCHED VISUAL: keep EITHER this step-through animation (for mechanisms/processes)
+         OR the verified figure above (for spatial objects/evidence) — never both for the same concept.
+         Do NOT add a podcast here; audio review lives in review/ after the gate is passed. -->
     <section>
-      <h2>1.5 Interactive Animation &amp; Podcast Overview</h2>
+      <h2>1.5 Step-Through Mechanism (only if the concept is a process)</h2>
       <div class="anim-stage">
         <!-- Lightweight inline SVG + CSS/JS step-through animation -->
         <svg viewBox="0 0 600 180" width="100%" aria-label="Concept Animation">
@@ -248,35 +259,13 @@ Use these self-contained templates when generating `lessons/NN-<slug>.html` and 
           <span id="anim-caption" class="muted">Step 1: Describe what happens here.</span>
         </div>
       </div>
-
-      <div class="podcast-box" data-podcast-lang="en-US">
-        <p><strong>Audio Podcast Overview (Auto-Generated):</strong> Listen to a 2-host conversational summary of this lesson.</p>
-        <div class="podcast-controls">
-          <button class="reveal-btn" type="button" id="pod-play"><svg class="ui-icon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>Play Podcast</button>
-          <button class="reveal-btn" type="button" id="pod-stop"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop</button>
-          <label>Voice:
-            <select id="pod-voice"></select>
-          </label>
-          <label>Speed:
-            <select id="pod-rate">
-              <option value="0.9">0.9x</option>
-              <option value="1" selected>1.0x</option>
-              <option value="1.2">1.2x</option>
-            </select>
-          </label>
-        </div>
-        <p id="pod-status" class="muted" style="font-size:0.85rem;margin:0.5rem 0 0;"></p>
-        <div class="podcast-transcript">
-          <div class="podcast-line" data-speaker="Host A" data-speak="Welcome back! Today we unpack the core mental model in under 2 minutes."><strong>Host A:</strong> Welcome back! Today we unpack the core mental model in under 2 minutes.</div>
-          <div class="podcast-line" data-speaker="Host B" data-speak="And the biggest insight to remember is the key rule above."><strong>Host B:</strong> And the biggest insight to remember is the key rule above.</div>
-        </div>
-      </div>
     </section>
 
     <section>
-      <h2>2. Active Check</h2>
+      <h2>2. Interleaved Warm-Up (Previous + New)</h2>
+      <!-- Mix 1-2 questions from earlier lessons with 1 from this lesson. Warm-up only — NEVER the unlock gate. -->
       <div class="card quiz-item" data-answer="b">
-        <p><strong>Q1:</strong> Concrete scenario question that tests understanding (not trivia).</p>
+        <p><strong>Q1 (From earlier lesson):</strong> Retrieval question connecting a prior concept to today's topic.</p>
         <div class="quiz-options">
           <button class="choice" data-choice="a" type="button">A) Plausible distractor</button>
           <button class="choice" data-choice="b" type="button">B) Correct reasoning</button>
@@ -284,20 +273,25 @@ Use these self-contained templates when generating `lessons/NN-<slug>.html` and 
         </div>
         <div class="feedback" data-feedback></div>
       </div>
-
-      <div class="card">
-        <p><strong>Think &amp; Reveal:</strong> Ask the learner to predict an output or explain in their own words before clicking.</p>
-        <button class="reveal-btn" type="button" data-reveal-target="ans-1">Show explanation</button>
-        <div id="ans-1" class="feedback">
-          <p>Concise explanation tied back to the core mental model.</p>
-        </div>
-      </div>
     </section>
 
     <section>
-      <h2>3. Hands-On Drill</h2>
-      <div class="card">
-        <p>Give 1–2 short tasks to try right now, then bring the answer or question back to chat.</p>
+      <h2>3. Mastery Gate: Constructed Response &amp; Transfer (Required to Unlock Next Lesson)</h2>
+      <div class="card gate-box">
+        <p><strong>Part A — Feynman Explanation (in your own words, ≥ 3 sentences):</strong> Explain this lesson's core mental model as if teaching a friend who has never heard of it.</p>
+        <textarea id="gate-feynman" rows="4" style="width:100%;padding:0.75rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;" placeholder="Type your own explanation here before unlocking self-check notes or submitting to chat..."></textarea>
+
+        <p style="margin-top:1rem;"><strong>Part B — Transfer / Hands-On Drill:</strong> Apply the concept to this new scenario (not shown above) and record your result:</p>
+        <textarea id="gate-transfer" rows="3" style="width:100%;padding:0.75rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;" placeholder="Write your prediction, solution, or real drill output here..."></textarea>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;align-items:center;">
+          <button class="reveal-btn" type="button" id="gate-copy-btn">Copy Response for Chat Feedback</button>
+          <button class="reveal-btn" type="button" id="gate-check-btn" disabled title="Type at least 40 characters in Part A first">Unlock Self-Check Rubric (type attempt first)</button>
+          <span id="gate-status" class="muted" style="font-size:0.85rem;">Bring your response to chat for Socratic feedback to unlock the next lesson.</span>
+        </div>
+        <div id="gate-rubric" class="feedback">
+          <p><strong>Self-Check Rubric (compare with your own answer):</strong> Did you mention (1) the core invariant, (2) why the naive approach fails, and (3) how it applies to the transfer case? Now paste your answer in chat for Socratic verification.</p>
+        </div>
       </div>
     </section>
 
@@ -335,14 +329,32 @@ Use these self-contained templates when generating `lessons/NN-<slug>.html` and 
       });
     });
 
-    document.querySelectorAll('[data-reveal-target]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = document.getElementById(btn.dataset.revealTarget);
-        if (target) target.classList.toggle('show');
+    // Gatekept Constructed-Response unlock (no instant reveal without typed attempt)
+    const feynmanEl = document.getElementById('gate-feynman');
+    const transferEl = document.getElementById('gate-transfer');
+    const checkBtn = document.getElementById('gate-check-btn');
+    const copyBtn = document.getElementById('gate-copy-btn');
+    const gateStatus = document.getElementById('gate-status');
+    const gateRubric = document.getElementById('gate-rubric');
+    if (feynmanEl && checkBtn) {
+      const updateGate = () => {
+        const ready = feynmanEl.value.trim().length >= 40;
+        checkBtn.disabled = !ready;
+        checkBtn.textContent = ready ? 'Show Self-Check Rubric' : 'Unlock Self-Check Rubric (type ≥ 40 chars first)';
+      };
+      feynmanEl.addEventListener('input', updateGate);
+      checkBtn.addEventListener('click', () => { if (!checkBtn.disabled && gateRubric) gateRubric.classList.add('show'); });
+    }
+    if (copyBtn && feynmanEl && transferEl) {
+      copyBtn.addEventListener('click', () => {
+        const payload = `Feynman Explanation:\n${feynmanEl.value.trim()}\n\nTransfer Drill:\n${transferEl.value.trim()}`;
+        navigator.clipboard?.writeText(payload).then(() => {
+          if (gateStatus) gateStatus.textContent = 'Copied! Paste into chat for Socratic feedback.';
+        });
       });
-    });
+    }
 
-    // Built-in offline Podcast Player (Web Speech API — voice-bound, chunked, GC-safe)
+    // NOTE: Do NOT embed the Podcast Player in lesson pages. Reuse the chunked GC-safe Web Speech engine below ONLY inside review/ pages or the E-Book's Audio Review tab.
     const podBox = document.querySelector('.podcast-box');
     if (podBox && 'speechSynthesis' in window) {
       const lines = Array.from(podBox.querySelectorAll('.podcast-line'));
@@ -541,28 +553,29 @@ Use these self-contained templates when generating `lessons/NN-<slug>.html` and 
 <body>
   <main>
     <div class="course-eyebrow" style="font-size:0.85rem;font-weight:600;color:var(--accent);margin-bottom:0.35rem;">Course: <!-- Course Title from MISSION.md --></div>
-    <h1>Quick Reference: Topic</h1>
-    <p class="muted">Compressed cheat sheet updated as you progress through lessons.</p>
+    <h1>Co-Created Reference Skeleton: Topic</h1>
+    <p class="muted"><strong>Generation Effect:</strong> Fill in each blank cell in your own words after passing the lesson gate, then paste into chat for tutor verification &amp; formatting.</p>
 
-    <h2>Syntax &amp; Patterns</h2>
+    <h2>Core Concepts &amp; Rules (Learner-Authored)</h2>
     <table>
       <thead>
-        <tr><th>Pattern</th><th>When to use</th><th>Example</th></tr>
+        <tr><th>Concept / Pattern</th><th>When to use (your own words)</th><th>Example / Pitfall</th><th>Status</th></tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>Pattern A</strong></td>
-          <td>Short condition</td>
-          <td><code>example()</code></td>
+          <td><textarea rows="2" style="width:100%;font:inherit;" placeholder="Write in your own words..."></textarea></td>
+          <td><textarea rows="2" style="width:100%;font:inherit;" placeholder="Your example or common mistake..."></textarea></td>
+          <td><span class="muted">pending</span></td>
         </tr>
       </tbody>
     </table>
 
-    <h2>Glossary</h2>
+    <h2>Glossary (Learner-Authored)</h2>
     <div class="grid">
       <div class="card">
         <strong>Term</strong>
-        <p class="muted">One-sentence operational definition.</p>
+        <textarea rows="2" style="width:100%;margin-top:0.4rem;font:inherit;" placeholder="One-sentence operational definition in your own words..."></textarea>
       </div>
     </div>
   </main>
@@ -597,13 +610,16 @@ Use this **Canva Editorial Magazine + Audiobook Reader** design pattern whenever
 Use this zero-dependency Reveal.js-style 16:9 presentation deck whenever creating teaching slides.
 
 **Design & QA Rules:**
-- **Max 3–4 short lines of text per slide** — prioritize custom inline SVG diagrams, visual cards, and photorealistic studio images (generated via `image-generator` as 1:1 unbranded studio photos saved to `assets/`, never cartoonish art) or verified offline public-domain photos.
+- **Max 3–4 short lines of text per slide** — prioritize custom inline SVG diagrams, data tables, and **verified primary-source photographs** (downloaded offline to `assets/`, visually checked with `read_file`, with non-obstructing numbered callout pins when explaining hardware/anatomy/UI).
+- **Visual Integrity (No AI Hallucination):** **NEVER use AI-generated images for factual, scientific, technical, or historical content.** If AI art is used strictly as metaphorical/decorative cover art, display a visible label underneath: `"ภาพจำลองจาก AI — ไม่ใช่ภาพข้อเท็จจริง" / "AI-generated illustration — not a factual depiction"`.
+- **Active Retrieval Slide:** Include at least one discussion/retrieval prompt slide per deck (question shown without the answer) so the deck supports active recall, not passive listening.
+- **Projector Full-Viewport Auto-Scaling:** Use a fixed `1200px × 675px` 16:9 stage scaled proportionally via `transform: scale(Math.min((innerWidth - pad)/1200, (innerHeight - pad)/675))` on `resize` and `fullscreenchange` so slides fill Full HD / 4K projectors edge-to-edge with zero wasted outer border.
 - **Themes:**
   - **PowerDeck Geometric Blue Diamond (Default Modern Deck):** `#FFFFFF` canvas, Cobalt Blue `#14649B`, Midnight Navy `#0B1E36`, Ice Blue `#E4F0FA`, 45°-rotated rounded diamond photo frames (`.diamond-photo` with counter-rotated `<img>`), numbered diamond badges (`.d-badge`), and full-bleed cobalt Glassmorphism break slides.
   - **Clean Scientific Modern:** Light Mode `#FFFFFF` / `#F4F7FA`, Deep Navy `#0F2A4A`, Mint `#10B981`.
 - **Typography:** `"IBM Plex Sans Thai", "Prompt", "Noto Sans Thai", "Leelawadee UI", system-ui, sans-serif`.
 - **Keyboard & Presenter UX:** `←` / `→` / `Space` navigate slides, `N` toggles Speaker Notes, `O` toggles Overview grid, `F` toggles Fullscreen, centered bottom control pill (never overlapping slide page numbers), and `@media print` exports clean 16:9 landscape PDF pages.
-- **Visual QA Gate:** Capture rendered slide PNGs with headless Chrome/Edge (`--headless=new --screenshot`) and inspect via `read_file` to ensure zero overflow, clipping, or control overlap before delivery.
+- **Visual QA Gate:** Capture rendered slide PNGs with headless Chrome/Edge (`--headless=new --screenshot`) and inspect via `read_file` to ensure zero overflow, clipping, or callout-pin misalignment before delivery.
 
 ```html
 <!DOCTYPE html>
